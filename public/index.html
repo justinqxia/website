@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Justin Xia</title>
+    <meta
+      name="description"
+      content="I'm Justin Xia, a software engineer at Databricks and graduate of Georgia Tech. This is my personal site, with some writings and a tulip tree that changes with the seasons."
+    />
+    <link rel="canonical" href="https://justinqxia.com/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Justin Xia" />
+    <meta
+      property="og:description"
+      content="My personal site, with a tulip tree that changes with the seasons."
+    />
+    <meta property="og:url" content="https://justinqxia.com/" />
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/fonts/newsreader.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://justinqxia.com/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://justinqxia.com/#justin",
+          "name": "Justin Xia",
+          "url": "https://justinqxia.com/",
+          "email": "mailto:me@justinqxia.com",
+          "jobTitle": "Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Databricks",
+            "url": "https://www.databricks.com/"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Georgia Institute of Technology",
+            "alternateName": "Georgia Tech",
+            "url": "https://www.gatech.edu/"
+          },
+          "sameAs": [
+            "https://github.com/justinqxia",
+            "https://www.linkedin.com/in/justinqxia"
+          ]
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ccdcec;
+        --ink: #14120f;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 19px/1.5 Newsreader,
+          Georgia,
+          serif;
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+        min-height: 100svh;
+        padding: clamp(24px, 5vw, 80px);
+        display: flex;
+        align-items: flex-end;
+      }
+      main > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .block {
+        position: relative;
+        max-width: 100%;
+      }
+      h1 {
+        font-size: clamp(46px, 3.7vw, 72px);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-weight: 400;
+        margin: 0 0 12px -0.03em;
+      }
+      .text {
+        font-size: clamp(20px, 1.5vw, 27px);
+        line-height: 1.45;
+      }
+      .text p {
+        margin: 0 0 20px;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+      /* the year: press the ring to play, turn it to choose a day, tap the date for today */
+      .year {
+        margin: 24px 0 -4px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-size: clamp(20px, 1.5vw, 27px);
+        line-height: 1;
+      }
+      .year button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #play {
+        width: 46px;
+        height: 46px;
+        margin-left: -2px;
+        flex: none;
+        border-radius: 50%;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #play.turning {
+        cursor: grabbing;
+      }
+      #play svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: currentColor;
+      }
+      #play .line {
+        fill: none;
+        stroke: currentColor;
+        opacity: 0.45;
+      }
+      #play path {
+        transition: transform 0.15s;
+      }
+      #play .on,
+      .playing #play .off {
+        display: none;
+      }
+      .playing #play .on {
+        display: block;
+      }
+      #date {
+        height: 44px;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (hover: hover) {
+        #play:hover path {
+          transform: scale(1.12);
+        }
+        #date.away:hover {
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.2em;
+        }
+      }
+      @media (max-width: 700px) {
+        main {
+          padding-bottom: 92px;
+        }
+        h1 {
+          font-size: 44px;
+        }
+      }
+      @media (max-height: 480px) and (min-width: 701px) {
+        main {
+          padding-block: 24px;
+        }
+        h1 {
+          font-size: 38px;
+          margin-bottom: 6px;
+        }
+        .text {
+          font-size: 18px;
+          line-height: 1.35;
+        }
+        .text p {
+          margin-bottom: 10px;
+        }
+        .year {
+          margin: 4px 0 -6px;
+          font-size: 18px;
+        }
+      }
+    </style>
+    <noscript
+      ><style>
+        .year {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <main>
+      <svg aria-hidden="true">
+        <g id="wood" fill="#2b2320"></g>
+        <g id="leaves"></g>
+        <g id="blooms"></g>
+      </svg>
+      <div class="block">
+        <h1>Justin Xia</h1>
+        <div class="text">
+          <p>Working at Databricks</p>
+          <ul>
+            <li><a href="/writings/">Writings</a></li>
+            <li><a href="https://github.com/justinqxia">GitHub</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/justinqxia">LinkedIn</a>
+            </li>
+            <li><a href="mailto:me@justinqxia.com">Email</a></li>
+          </ul>
+        </div>
+        <div class="year" role="group" aria-label="Move through the year">
+          <button id="play" type="button" aria-label="Play the year">
+            <svg viewBox="-23 -23 46 46" aria-hidden="true">
+              <circle class="line" r="20" />
+              <circle id="dot" r="3.6" />
+              <path class="off" d="M-4-6 7 0-4 6Z" />
+              <path class="on" d="M-5-5.5h3.4v11H-5zM1.6-5.5H5v11H1.6z" />
+            </svg>
+          </button>
+          <button id="date" type="button"></button>
+        </div>
+      </div>
+    </main>
+    <script>
+      {
+        const $ = (s) => document.querySelector(s),
+          svg = $("main>svg"),
+          wood = $("#wood"),
+          play = $("#play"),
+          date = $("#date"),
+          still = matchMedia("(prefers-reduced-motion: reduce)");
+        let seed = 11;
+        const R = (a = 0, b = 1) => {
+          seed = (seed * 16807) % 2147483647;
+          return a + ((b - a) * seed) / 2147483647;
+        };
+        const clamp = (v) => Math.max(0, Math.min(1, v)),
+          ease = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
+        const rgb = (x) =>
+            [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)),
+          mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k),
+          css = (c) => `rgb(${c.map(Math.round)})`;
+
+        // background: winter, spring, summer, autumn skies
+        const [win, spr, sum, aut] = [
+            "#ccdcec",
+            "#b9e0e2",
+            "#9bcbea",
+            "#b0c4e4",
+          ].map(rgb),
+          sky = [
+            [0, win],
+            [50, win],
+            [118, spr],
+            [205, sum],
+            [300, aut],
+            [352, win],
+            [365, win],
+          ];
+        const young = rgb("#a9c545"),
+          summer = rgb("#1f5c40"),
+          light = rgb("#4c8f55"),
+          deep = rgb("#17493a"),
+          gold = rgb("#f6c52e"),
+          old = rgb("#c8973a");
+
+        // limbs: cubic curves in a 1000-wide box pinned to the top right corner; w0,w1 = thickness
+        const limbs = [
+          [[1060, 20], [880, 150], [640, 292], [318, 268], 30, 5, 9],
+          [[880, 130], [836, 280], [742, 436], [572, 446], 13, 4, 7],
+          [[640, 245], [596, 330], [520, 398], [402, 404], 10, 3, 5],
+          [[760, 195], [700, 118], [610, 150], [486, 96], 10, 3, 5],
+          [[965, 85], [962, 270], [930, 450], [800, 560], 11, 3, 7],
+          [[905, 112], [874, 74], [838, 116], [786, 104], 8, 3, 3],
+          [[545, 240], [520, 176], [470, 206], [418, 170], 7, 3, 3],
+        ];
+        const at = (l, t) => {
+          const u = 1 - t;
+          return [0, 1].map(
+            (i) =>
+              u * u * u * l[0][i] +
+              3 * u * u * t * l[1][i] +
+              3 * u * t * t * l[2][i] +
+              t * t * t * l[3][i],
+          );
+        };
+        // start every side limb exactly on the main one
+        for (const l of limbs.slice(1)) {
+          let best = 1e9,
+            p;
+          for (let t = 0; t < 1; t += 0.01) {
+            const q = at(limbs[0], t),
+              e = Math.hypot(q[0] - l[0][0], q[1] - l[0][1]);
+            if (e < best) {
+              best = e;
+              p = q;
+            }
+          }
+          l[0] = p;
+        }
+        const leaves = [],
+          blooms = [];
+        let d = "",
+          twigs = "";
+        for (const l of limbs) l[7] = Math.round(l[6] * 0.98);
+        for (const l of limbs) {
+          const A = [],
+            B = [],
+            n = 26,
+            ph = R(0, 6);
+          for (let i = 0; i <= n; i++) {
+            const t = i / n,
+              [x, y] = at(l, t),
+              [x2, y2] = at(l, t + 0.01),
+              a = Math.atan2(y2 - y, x2 - x),
+              k = Math.sin(i * 1.3 + ph) * (l[4] < 9 ? 1 : 3) * (1 - t * 0.5),
+              w =
+                ((l[4] + (l[5] - l[4]) * Math.sqrt(t)) / 2) *
+                (1 + 0.12 * Math.sin(i * 2.4 + ph));
+            A.push([x - Math.sin(a) * (w + k), y + Math.cos(a) * (w + k)]);
+            B.unshift([x + Math.sin(a) * (w - k), y - Math.cos(a) * (w - k)]);
+          }
+          d +=
+            "M" +
+            [...A, ...B].map((p) => p.map((v) => v.toFixed(1))).join("L") +
+            "Z";
+          for (let i = 0; i < l[7]; i++) {
+            const t = 0.16 + (0.84 * (i + R(0, 0.5))) / (l[7] - 0.5),
+              T = Math.min(t, 1),
+              [x, y] = at(l, T),
+              [x2, y2] = at(l, T - 0.01),
+              a = Math.atan2(y - y2, x - x2),
+              side = i === l[7] - 1 ? 0 : i % 2 ? 1 : -1,
+              b = a + side * 1.1,
+              L = R(3, 6),
+              sx = x + Math.cos(b) * L,
+              sy = y + Math.sin(b) * L,
+              nx = -Math.sin(b),
+              ny = Math.cos(b);
+            d += `M${x + nx * 4} ${y + ny * 4}L${sx + nx * 3.4} ${sy + ny * 3.4}A3.4 3.4 0 0 0 ${sx - nx * 3.4} ${sy - ny * 3.4}L${x - nx * 4} ${y - ny * 4}Z`;
+            const n = 1 + (R() < 0.6),
+              bud = R(80, 96),
+              base = (b * 180) / Math.PI + 90;
+            for (let j = 0; j < n; j++) {
+              let r = base + (j - (n - 1) / 2) * 70 + R(-12, 12);
+              r = ((r % 360) + 360) % 360;
+              r += (180 - r) * 0.38; // gravity
+              leaves.push({
+                x: sx,
+                y: sy,
+                r,
+                tip: T,
+                size: R(0.9, 1.24),
+                stem: R(34, 60),
+                bud: bud + R(0, 12),
+                turn: 0,
+                drop: 0,
+                gx: R(),
+                gy: R(),
+                gr: R(-100, 100),
+                spin: R(-260, 260),
+                tone: R(-1, 1),
+                p: R(0, 6),
+                sp: R(0.5, 0.9),
+                a: 0,
+                v: 0,
+              });
+            }
+          }
+        }
+        // autumn follows field records from the southeastern US: half the leaves are down by about Oct 22;
+        // older leaves near the base of each limb tend to go before the young ones at its tip
+        const falls = [
+          [0, 252],
+          [0.1, 266],
+          [0.2, 278],
+          [0.38, 288],
+          [0.57, 298],
+          [0.73, 309],
+          [0.87, 319],
+          [1, 331],
+        ];
+        leaves
+          .map((l) => [l.tip + R(), l])
+          .sort((a, b) => a[0] - b[0])
+          .forEach(([, l], i) => {
+            const u = (i + 0.5) / leaves.length,
+              k = falls.findIndex((f) => f[0] > u),
+              [a, p] = falls[k - 1],
+              [b, q] = falls[k];
+            l.drop = p + ((q - p) * (u - a)) / (b - a);
+            l.turn = l.drop - R(24, 40);
+          });
+        // upturned twigs: each carries a flower in May that becomes a seed cone and stays on through winter
+        for (const [i, t, dx, up] of [
+          [0, 1, -22, 52],
+          [1, 1, -22, 50],
+          [2, 1, -20, 48],
+          [3, 1, -18, 46],
+          [4, 1, -24, 52],
+          [5, 1, -16, 40],
+          [6, 1, -16, 40],
+        ]) {
+          const [x, y] = at(limbs[i], t),
+            X = x + dx,
+            Y = y - up * 0.55;
+          twigs += `M${x} ${y}Q${X - dx * 0.25} ${y - up * 0.08 + 2} ${X} ${Y}`;
+          blooms.push({
+            x: X,
+            y: Y,
+            r: R(-10, 10) + dx * 0.12,
+            open: R(112, 126),
+            end: R(140, 150),
+            lose: [437, 444, 408, 399, 376, 350, 322, 462, 470, 424, 430].map(
+              (v) => v + R(-11, 11),
+            ),
+            p: R(0, 6),
+          });
+        }
+        wood.innerHTML =
+          d
+            .split("M")
+            .slice(1)
+            .map((p) => `<path d="M${p}"/>`)
+            .join("") +
+          `<path d="${twigs}" fill="none" stroke="#2b2320" stroke-width="4.6" stroke-linecap="round"/>`; // one path each: overlaps in a shared path can cancel out
+        const fan =
+          "M0 0C10 4 24 3 33-4C38-9 43-14 47-21C42-27 35-31 31-38C31-47 34-58 37-70C25-68 11-65 0-58C-11-65-25-68-37-70C-34-58-31-47-31-38C-35-31-42-27-47-21C-43-14-38-9-33-4C-24 3-10 4 0 0Z";
+        const half =
+          "M0 0C10 4 24 3 33-4C38-9 43-14 47-21C42-27 35-31 31-38C31-47 34-58 37-70C25-68 11-65 0-58Z";
+        const veins =
+          "M0 0V-54" +
+          [1, -1]
+            .map(
+              (s) =>
+                `M0-3Q${s * 20}-9 ${s * 41}-20M0-14Q${s * 14}-20 ${s * 27}-35M0-25Q${s * 18}-40 ${s * 32}-64M0-38Q${s * 7}-47 ${s * 15}-61`,
+            )
+            .join("");
+        $("#leaves").innerHTML = leaves
+          .map(
+            (l) =>
+              `<g><path d="M0 0Q3 ${-l.stem / 2} 0 ${-l.stem - 3}" stroke="currentColor" stroke-width="2.6" fill="none"/><g transform="translate(0 ${-l.stem})"><path d="${fan}" fill="currentColor"/><path d="${half}" opacity=".09"/><path d="${veins}" stroke="#000" stroke-opacity=".16" stroke-width=".9" fill="none"/></g></g>`,
+          )
+          .join("");
+        const petal = "M0 0C-15-5-19-34-1-57C18-35 15-5 0 0Z",
+          left = "M0 0C-24-2-36-26-29-55C-13-46-4-24 0 0Z",
+          right = "M0 0C24-2 36-26 29-55C13-46 4-24 0 0Z";
+        const flower = `<g><path d="M0 2C-10 0-20 3-25 13C-14 14-5 9 0 2ZM0 2C10 0 20 3 25 13C14 14 5 9 0 2Z" fill="#8fae5a"/><path d="${left}" transform="rotate(13) scale(.95 1.04)" fill="#c9cf86"/><path d="${right}" transform="rotate(-13) scale(.95 1.04)" fill="#c9cf86"/><path d="${left}" fill="#e9e9ae"/><path d="${right}" fill="#dfe09d"/><path d="${petal}" fill="#f4f2c4"/><path clip-path="url(#cup)" d="M-40-20Q-20-31-10-22Q0-14 10-22Q20-31 40-20V-33Q20-44 10-35Q0-27-10-35Q-20-44-40-33Z" fill="#ef7f35"/><path d="${petal}" fill="none" stroke="#b9bd72" stroke-width="1.2"/></g>`;
+        const blade = (a, y, l) =>
+          `<path transform="translate(0 ${y}) rotate(${a})" d="M-3 0C-5 ${-l * 0.5}-3 ${-l * 0.8} 0 ${-l}C3 ${-l * 0.8} 5 ${-l * 0.5} 3 0Z"`;
+        const blades = [
+          [-34, 0, 30],
+          [34, 0, 30],
+          [-22, -4, 38],
+          [22, -4, 38],
+          [-11, -8, 46],
+          [11, -8, 46],
+          [0, -10, 50],
+          [-25, 2, 22],
+          [25, 2, 22],
+          [-9, 2, 28],
+          [9, 2, 28],
+        ];
+        const cone =
+          "<g>" +
+          blades
+            .map(
+              (b, i) =>
+                blade(...b) +
+                ' fill="currentColor"/>' +
+                blade(...b) +
+                ` opacity="${[0.22, 0.3, 0.1, 0.2, 0.04, 0.14, 0, 0.12, 0.26, 0, 0.1][i]}"/>`,
+            )
+            .join("") +
+          '<path d="M-2.2 2L-1-30Q0-34 1-30L2.2 2Z" fill="currentColor"/><path d="M-2.2 2L-1-30Q0-34 1-30L2.2 2Z" opacity=".3"/></g>';
+        $("#blooms").innerHTML =
+          `<clipPath id="cup"><path d="${petal}"/><path d="${left}"/><path d="${right}"/></clipPath>` +
+          blooms.map(() => `<g class="b">${flower}${cone}</g>`).join("");
+        [...document.querySelectorAll(".b")].forEach(
+          (e, i) => (blooms[i].e = e),
+        );
+        [...$("#leaves").children].forEach((e, i) => (leaves[i].e = e));
+
+        // settle: once the year stops moving, whatever is already falling finishes its fall
+        let settle = 3.1,
+          W = 0,
+          H = 0,
+          S = 1,
+          day = 0;
+        const size = () => {
+          W = svg.clientWidth;
+          H = svg.clientHeight;
+          S =
+            W < 700
+              ? Math.min(W / 640, (H - 375) / 740)
+              : Math.min(1.45, W / 1330, H / 800);
+          wood.setAttribute(
+            "transform",
+            `translate(${W - 1000 * S} 0) scale(${S})`,
+          );
+        };
+        // where a leaf is on this day, before any wind
+        const place = (l) => {
+          const grow = ease((day - l.bud) / 42),
+            after = day < 60 ? day + 365 : day; // fallen leaves linger into the new year
+          const fall = clamp(
+              (after - l.drop + (after > l.drop ? settle : 0)) /
+                (W < 700 ? 0.4 : 2.5),
+            ),
+            gone = ease((after - 385) / 38);
+          let c = mix(
+            young,
+            mix(summer, l.tone > 0 ? light : deep, Math.abs(l.tone)),
+            ease((day - l.bud - 22) / 50),
+          );
+          c = mix(c, gold, ease((day - l.turn) / 24));
+          if (after > l.drop) c = mix(gold, old, ease((after - l.drop) / 50));
+          const x = W + (l.x - 1000) * S,
+            y = l.y * S,
+            gx =
+              W < 700
+                ? W * (0.05 + 0.98 * l.gx)
+                : W * (0.44 + 0.58 * Math.sqrt(l.gx)),
+            gy = H - 6 - l.gy * 34 * S;
+          l.k = S * l.size * (after > l.drop ? 1 - gone : grow);
+          l.f = fall;
+          l.cx =
+            x +
+            (gx - x) * fall +
+            Math.sin(fall * 9 + l.p) * 50 * S * Math.sin(fall * Math.PI);
+          l.cy = y + (gy - y) * fall ** 1.4;
+          l.cr = fall < 1 ? l.r + l.spin * fall : l.gr;
+          l.flat = 1 - 0.45 * fall;
+          l.e.style.display = l.k < 0.05 ? "none" : "";
+          l.e.style.color = css(c);
+        };
+        const put = (l, a) =>
+          l.e.setAttribute(
+            "transform",
+            `translate(${l.cx.toFixed(1)} ${l.cy.toFixed(1)}) scale(${l.k.toFixed(3)} ${(l.k * l.flat).toFixed(3)}) rotate(${(l.cr + a).toFixed(2)})`,
+          );
+        const putB = (f, a) =>
+          f.e.setAttribute(
+            "transform",
+            `translate(${(W + (f.x - 1000) * S).toFixed(1)} ${(f.y * S).toFixed(1)}) scale(${S}) rotate(${(f.r + a).toFixed(2)})`,
+          );
+        const render = () => {
+          const i = sky.findIndex((s) => s[0] > day),
+            [a, ca] = sky[i - 1],
+            [z, cz] = sky[i],
+            c = mix(ca, cz, (day - a) / (z - a));
+          document.body.style.cssText = `--bg:${css(c)}`;
+          const turned = (day / 365) * 2 * Math.PI,
+            name = new Date(2025, 0, 1 + Math.floor(day)).toLocaleDateString(
+              "en-US",
+              { month: "long", day: "numeric" },
+            ),
+            away = Math.floor(day) !== today;
+          $("#dot").setAttribute("cx", 20 * Math.sin(turned));
+          $("#dot").setAttribute("cy", -20 * Math.cos(turned)); // January 1 at the top, clockwise
+          date.textContent = name;
+          date.classList.toggle("away", away);
+          date.setAttribute(
+            "aria-label",
+            away ? name + ", go back to today" : name,
+          );
+          for (const l of leaves) {
+            place(l);
+            put(l, 0);
+          }
+          for (const f of blooms) {
+            const [F, C] = f.e.children,
+              o = ease((day - f.open) / 9) * (1 - ease((day - f.end) / 7)),
+              g = day < f.end ? 1 - o : ease((day - f.end - 4) / 32);
+            F.setAttribute(
+              "transform",
+              `scale(${(0.35 + 0.65 * o).toFixed(3)} ${(0.6 + 0.4 * o).toFixed(3)})`,
+            );
+            F.style.display = o < 0.02 ? "none" : "";
+            const after = day < f.end ? day + 365 : day,
+              open = 0.4 + 0.6 * ease((after - 272) / 36); // closed until autumn, then the winged seeds spin off one by one until spring
+            [...C.children].forEach((b, i) => {
+              const n = i >> 1;
+              if (n >= blades.length) return;
+              const [a, y] = blades[n],
+                t = clamp(
+                  (after - f.lose[n] + (after > f.lose[n] ? settle : 0)) / 3,
+                );
+              b.style.display = t >= 1 ? "none" : "";
+              if (t >= 1) return;
+              const drop = (t * t * (H - f.y * S)) / S,
+                w = t ? Math.cos(t * 26 + n) : 1;
+              b.setAttribute(
+                "transform",
+                `translate(${(Math.sin(t * 7 + n) * 46 * t).toFixed(1)} ${(y * (0.3 + 0.7 * open) + drop).toFixed(1)}) rotate(${(a * open + t * 70).toFixed(1)}) scale(${((1.75 - 0.75 * open) * w).toFixed(2)} 1)`,
+              );
+            });
+            C.setAttribute("transform", `scale(${(g * 0.95).toFixed(3)})`);
+            C.style.display = g < 0.02 ? "none" : "";
+            C.style.color = css(
+              day < f.end
+                ? rgb("#b08a5c")
+                : mix(rgb("#a3bd5c"), rgb("#b08a5c"), ease((day - 250) / 40)),
+            );
+            putB(f, 0);
+          }
+        };
+        // a light breeze, plus a push from the pointer as it passes
+        let px = 0,
+          py = 0,
+          push = 0,
+          last = 0,
+          playing = false,
+          trip = null;
+        addEventListener("pointermove", (e) => {
+          const r = svg.getBoundingClientRect();
+          push = Math.max(-40, Math.min(40, e.movementX || 0));
+          px = e.clientX - r.left;
+          py = e.clientY - r.top;
+        });
+        const frame = (t) => {
+          const dt = Math.min(50, t - last) / 1000;
+          last = t;
+          if (playing) settle = Math.max(0, settle - dt * 8);
+          else if (settle < 3.1) {
+            settle = Math.min(3.1, settle + dt * (still.matches ? 99 : 2));
+            render();
+          }
+          if (playing) {
+            day = (day + dt * 16) % 365;
+            render();
+          }
+          if (trip) {
+            trip.t += dt / trip.s;
+            settle = 0;
+            day = (trip.from + trip.n * ease(trip.t)) % 365;
+            if (trip.t >= 1) {
+              day = today;
+              trip = null;
+            }
+            render();
+          }
+          if (!still.matches)
+            for (const l of leaves) {
+              if (l.k < 0.02 || l.f >= 1) continue;
+              const near = Math.max(
+                0,
+                1 - Math.hypot(px - l.cx, py - l.cy - 40 * S) / (150 * S + 40),
+              );
+              l.v += (-l.a * 38 - l.v * 3.2 - push * near * 34) * dt;
+              l.a += l.v * dt;
+              put(
+                l,
+                l.a + Math.sin((t / 1000) * l.sp + l.p + l.cx * 0.004) * 3.2,
+              );
+            }
+          if (!still.matches)
+            for (const f of blooms)
+              putB(f, Math.sin((t / 1000) * 0.6 + f.p) * 1.6);
+          push *= 0.85;
+          requestAnimationFrame(frame);
+        };
+        const setPlay = (v) => {
+          playing = v;
+          trip = null;
+          $(".year").classList.toggle("playing", v);
+          play.setAttribute("aria-label", v ? "Pause" : "Play the year");
+        };
+        const turn = (n) => {
+          setPlay(false);
+          settle = 0;
+          day = (((day + n) % 365) + 365) % 365;
+          render();
+        };
+        const spot = (e) => {
+          const r = play.getBoundingClientRect(),
+            x = e.clientX - r.left - r.width / 2,
+            y = e.clientY - r.top - r.height / 2;
+          return { a: Math.atan2(x, -y), near: Math.hypot(x, y) < 9 };
+        }; // too near the centre to have a direction
+        let grab = null,
+          moved = false;
+        play.addEventListener("pointerdown", (e) => {
+          if (e.button) return;
+          grab = { ...spot(e), x: e.clientX, y: e.clientY };
+          moved = false;
+          play.setPointerCapture(e.pointerId);
+        });
+        play.addEventListener("pointermove", (e) => {
+          if (
+            !grab ||
+            (!moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5)
+          )
+            return;
+          if (!moved) {
+            moved = true;
+            play.classList.add("turning");
+            setPlay(false);
+          }
+          const p = spot(e),
+            d = p.a - grab.a;
+          if (!p.near && !grab.near)
+            turn((Math.atan2(Math.sin(d), Math.cos(d)) / 2 / Math.PI) * 365);
+          Object.assign(grab, p);
+        });
+        for (const n of ["pointerup", "pointercancel"])
+          play.addEventListener(n, () => {
+            grab = null;
+            play.classList.remove("turning");
+          });
+        play.addEventListener("click", (e) => {
+          if (moved && e.detail) return;
+          setPlay(!playing);
+        }); // a turn is not a press
+        play.addEventListener("keydown", (e) => {
+          const n = {
+            ArrowRight: 1,
+            ArrowUp: 1,
+            ArrowLeft: -1,
+            ArrowDown: -1,
+            PageUp: 30,
+            PageDown: -30,
+          }[e.key];
+          if (n) {
+            e.preventDefault();
+            turn(n);
+          }
+        });
+        // back to today: always forward through the seasons, always in the same time
+        date.addEventListener("click", () => {
+          setPlay(false);
+          if (Math.floor(day) === today) return;
+          const n = (today - day + 365) % 365;
+          trip = { from: day, n, t: 0, s: still.matches ? 0.001 : 2.5 };
+        });
+        const now = new Date(),
+          today = Math.round(
+            (Date.UTC(2025, now.getMonth(), now.getDate()) -
+              Date.UTC(2025, 0, 1)) /
+              864e5,
+          ); // 2025: a fixed 365-day year, so leap years stay in step
+        day = today;
+        const ro = new ResizeObserver(() => {
+          size();
+          render();
+        });
+        ro.observe(svg);
+        size();
+        render();
+        requestAnimationFrame(frame);
+      }
+    </script>
+  </body>
+</html>

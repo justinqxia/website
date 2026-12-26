@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Google Sheets application tracker | Justin Xia</title>
+    <meta
+      name="description"
+      content="Using Google Sheets and AppScript to track job applications"
+    />
+    <link
+      rel="canonical"
+      href="https://justinqxia.com/writings/google-sheets-tracker/"
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/fonts/newsreader.css" />
+    <link rel="stylesheet" href="/page.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Google Sheets application tracker",
+        "datePublished": "2024-09-29",
+        "url": "https://justinqxia.com/writings/google-sheets-tracker/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://justinqxia.com/#justin",
+          "name": "Justin Xia",
+          "url": "https://justinqxia.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <nav><a href="/">Justin Xia</a> <a href="/writings/">Writings</a></nav>
+    <main>
+      <h1>Google Sheets application tracker</h1>
+      <time datetime="2024-09-29">September 29, 2024</time>
+      <h2 id="background">Background</h2>
+      <p>
+        As a computer science student at Georgia Tech, much of my time is spent
+        applying to various internship and jobs. During my first year, I used
+        Notion to track all of my applications. In the following year, I used a
+        Google Sheet, with some basic fields and some stats on another page.
+        Finally, over the summer of 2024, I made a well flushed out sheet to
+        track all of my job applications, while autofilling certain fields to
+        minimze how much I would have to fill out. Check out the template I made
+        for the sheet
+        <a
+          href="https://docs.google.com/spreadsheets/d/1WCZ5PhgM_Gc59VWp4WNeEqTnYkNSJzHnnMc7qePlFqU/edit?usp=sharing"
+          >here</a
+        >
+      </p>
+      <h2 id="basics">Basics</h2>
+      <p>
+        After each applciation, I fill in the company, source, position, and
+        location of the job. The source is where I find the position, such as on
+        LinkedIn, at career fair, or through a someone I know. Then, as I hear
+        back, I update the status when I make it to another stage. If the status
+        is set to either ‘Assessment’ or ‘Interview’, but the corresponding
+        checkbox isn’t checked, the company name will be highlighted yellow or
+        green respectively, to signify that it is upcoming. The purpose of
+        having the checkboxes in addition to the status is for the statistics
+        page.
+      </p>
+      <h2 id="statistics">Statistics</h2>
+      <p>
+        There is another sheet labeled “Stats.” This is very you can view
+        various metrics like the number of companies applied to, the response
+        rate, as well as a breakdown by source to see which sources of jobs has
+        been the most effective. In the near future, I would like for the sheet
+        to auto-generate numbers for Sankey diagrams, making the creation of
+        those flow charts much easier.
+      </p>
+      <h2 id="conclusion">Conclusion</h2>
+      <p>
+        Though far from complete, I hope that others may find this sheet as
+        useful as I currently do. With many computer science students applying
+        to hundreds of positions, tools like this are becoming more and more
+        useful for tracking what companies they’ve applied to and where they
+        stand in each process. Additionally, I hope that the stats page can help
+        people analyze how their job hunting has been going and where the most
+        fruitful areas might be.
+      </p>
+    </main>
+  </body>
+</html>

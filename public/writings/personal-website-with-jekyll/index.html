@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Making a personal website with Jekyll | Justin Xia</title>
+    <meta
+      name="description"
+      content="Introduction and how I made my original personal website"
+    />
+    <link
+      rel="canonical"
+      href="https://justinqxia.com/writings/personal-website-with-jekyll/"
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/fonts/newsreader.css" />
+    <link rel="stylesheet" href="/page.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Making a personal website with Jekyll",
+        "datePublished": "2024-05-06",
+        "url": "https://justinqxia.com/writings/personal-website-with-jekyll/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://justinqxia.com/#justin",
+          "name": "Justin Xia",
+          "url": "https://justinqxia.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <nav><a href="/">Justin Xia</a> <a href="/writings/">Writings</a></nav>
+    <main>
+      <h1>Making a personal website with Jekyll</h1>
+      <time datetime="2024-05-06">May 6, 2024</time>
+      <h2 id="introduction">Introduction</h2>
+      <p>
+        Welcome to my blog! I’m not sure how much I’ll end up using this, but
+        I’m shooting for at least once a month. If I use this blog enough I
+        might group posts by month or year on the blog page. For my first post,
+        I figured I’d go over how I made this website
+      </p>
+      <p>
+        This website was made using <a href="https://jekyllrb.com/">Jekyll</a>,
+        a static site generator that creates pages using Markdown files. I’m
+        hosting it on <a href="https://www.netlify.com/">Netlify</a>, and I
+        bought the domain name on <a href="https://porkbun.com/">Porkbun</a>.
+      </p>
+      <h2 id="creating-a-website-with-jekyll">
+        Creating a website with Jekyll
+      </h2>
+      <p>
+        To get started with Jekyll, install Ruby on your machine and then
+        install Jekyll and Bundler through the terminal
+      </p>
+      <pre tabindex="0"><code>gem install jekyll bundler</code></pre>
+      <p>
+        Then, you’ll want to create your site and begin editing, use the
+        following commands:
+      </p>
+      <pre tabindex="0"><code>jekyll new website
+cd website</code></pre>
+      <p>
+        While you’re working on your website, you can build the site and run on
+        a local server using
+      </p>
+      <pre tabindex="0"><code>bundle exec jekyll serve</code></pre>
+      <p>
+        This will make your website available at localhost:4000. Optionally, you
+        can append <code>--livereload</code> to automatically see your changes
+        as you make them. Whenever you’re finished, make sure to push your
+        changes to GitHub. This is essential for hosting your website on
+        Netlify.
+      </p>
+      <h2 id="hosting-on-netlify">Hosting on Netlify</h2>
+      <p>
+        If you don’t already have a Netlify account, go ahead and make one.
+        Signing up with GitHub is definetly the easiest option, as it will allow
+        you to connect to your repository and build your website. One notable
+        advantage of Netlify is they have a free starter tier which is more than
+        enough for personal websites.
+      </p>
+      <p>
+        From there, just follow the instructions on the site to create a new
+        website. You’ll want to click “Add new site”, and then “Import an
+        existing project”. From there, connect to GitHub, and then select your
+        repository. The final screen is where you set your configurations, such
+        as site name, branch to deploy, and more. Netlify autofills the
+        configurations for you, but you’ll want to make sure your publish
+        directory is set to _site and your build command is set to
+        <code>bundle exec jekyll build</code>. From there, you should be good to
+        publish, and your site will be available at [site name].netlify.app
+      </p>
+      <h2 id="optional-connecting-your-own-domain">
+        Optional: Connecting your own domain
+      </h2>
+      <p>
+        If you want to have your own domain, you’ll have to buy one from a
+        domain name registrar. The one I use is Porkbun, their prices are quite
+        low compared to other registrars and their interface is very easy to
+        use. To use your domain with your website, go to Domain Management on
+        Netlify and add your new domain. From there, you’ll want to follow
+        Netlify’s instructions. This process may differ depending on whether you
+        want to connect the domain registrar with Netlify directly, or also use
+        a service like <a href="https://www.cloudflare.com/">Cloudflare</a> for
+        DNS management.
+      </p>
+      <h2 id="conclusion">Conclusion</h2>
+      <p>
+        That’s the general gist of how I was able to create this website and
+        host it for free. If you’re able to get a free domain (usually these
+        only last a year before you need to pay to renew), then you can go
+        through this whole process without spending a cent. If you’ve followed
+        these instructions to create your own website, feel free to reach out,
+        as I would love to check it out!
+      </p>
+    </main>
+  </body>
+</html>
