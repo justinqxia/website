@@ -25,6 +25,8 @@ Everything in `public/` goes online. Nothing outside it does.
 | `page.css`    | Styles for the writings pages and the 404 page |
 | `404.html`    | Shown for any address that doesn't exist       |
 | `fonts/`      | Newsreader, hosted here                        |
+| `preview.png` | Picture shown when a link is shared            |
+| `favicon.svg` | Browser tab icon                               |
 | `_headers`    | Cloudflare caching rules                       |
 | `sitemap.xml` | List of pages for search engines               |
 
