@@ -15,8 +15,12 @@ body {
     Georgia,
     serif;
 }
+nav,
 main {
   max-width: 33em;
+  margin-inline: auto;
+}
+main {
   margin-top: clamp(48px, 10vh, 104px);
 }
 a {
